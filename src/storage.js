@@ -1,3 +1,4 @@
+import { isAndroid, AndroidActions } from "./device.js";
 import { Capacitor } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 import { initialState, validateState, uid } from "./model.js";
@@ -105,7 +106,7 @@ function encodeBytes(bytes) {
   return btoa(chunks.join(""));
 }
 
-export async function saveFile(name, content, mime = "application/json") {
+export async function saveFile(name, content, mime = "application/json", google = false) {
   if (native) {
     const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([
       import("@capacitor/filesystem"),
@@ -113,11 +114,13 @@ export async function saveFile(name, content, mime = "application/json") {
     ]);
     const isText = typeof content === "string";
     const { uri } = await Filesystem.writeFile({
-      path: name,
+      path: isAndroid ? "exports/" + name : name,
+      recursive: true,
       data: isText ? content : encodeBytes(content),
       directory: Directory.Cache,
       ...(isText ? { encoding: Encoding.UTF8 } : {}),
     });
+    if (isAndroid && google) return AndroidActions.openFile({ name });
     await Share.share({
       title: "Kairus",
       files: [uri],

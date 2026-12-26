@@ -168,7 +168,9 @@ export function calculate(expression) {
       Math.abs(n * 100) <= MAX_CENTS,
     "Revisa la operación de la calculadora.",
   );
-  return (Math.round((n + Number.EPSILON) * 100) / 100).toFixed(2);
+  // Round ties away from zero, including binary fractions like 10.075.
+  const scaled = Math.abs(n) * 100;
+  return (Math.sign(n) * Math.round(scaled + Number.EPSILON * scaled) / 100).toFixed(2);
 }
 
 export function validateTransaction(s, t) {
@@ -191,11 +193,13 @@ export function validateTransaction(s, t) {
       "Elige dos cuentas diferentes para la transferencia.",
     );
     assert(t.category === "", "La transferencia no lleva categoría.");
-  } else
+  } else {
+    assert(!t.to, "Solo una transferencia puede tener cuenta de destino.");
     assert(
       s.categories.some((c) => c.id === t.category && c.type === t.type),
       "Selecciona una categoría del tipo correcto.",
     );
+  }
   assert(text(t.note, 500), "La nota puede tener hasta 500 caracteres.");
   assert(
     !t.receipt ||
@@ -210,13 +214,15 @@ export function validateState(s) {
     "Esta copia no es compatible con esta versión de Kairus.",
   );
   assert(
-    Number.isSafeInteger(s.revision) && s.revision >= 0,
+    Number.isSafeInteger(s.revision) && s.revision >= 0 && s.revision < Number.MAX_SAFE_INTEGER,
     "Revisión de datos no válida.",
   );
   const p = s.settings;
   assert(
     p &&
       text(p.name, 40) &&
+      (!p.name || p.name.trim()) &&
+      ["sound", "haptics", "reduceMotion"].every(key => p[key] === undefined || typeof p[key] === "boolean") &&
       CURRENCIES.includes(p.currency) &&
       ["es", "en", "fr", "ru", "zh", "pt"].includes(p.language) &&
       ["dark", "light", "system"].includes(p.theme) &&
@@ -324,7 +330,7 @@ export function accountBalance(s, id, asOf = "2199-12-31") {
     );
 }
 export function monthly(s, month) {
-  const items = s.transactions.filter((t) => t.date.startsWith(month));
+  const items = s.transactions.filter((t) => t.date.startsWith(month + "-"));
   const income = items
     .filter((t) => t.type === "income")
     .reduce((n, t) => n + t.amount, 0);
@@ -435,55 +441,89 @@ export function backup(s) {
     data: s,
   });
 }
-export function quickEntry(s, sentence) {
-  const match = String(sentence).match(
-    /(?:s\/\.?|\$|€)?\s*(\d{1,8}(?:[.,]\d{1,2})?)/i,
-  );
-  assert(
-    match,
-    "Incluye un importe. Por ejemplo: gasté 18,50 en alimentación.",
-  );
-  const type =
-    /\b(ingres[oó]|cobr[eé]|recib[ií]|sueldo|salary|income|earned)\b/i.test(
-      sentence,
-    )
-      ? "income"
-      : "expense";
-  const normalized = sentence
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-  const found = s.categories.find(
-    (c) =>
-      !c.archived &&
-      c.type === type &&
-      normalized.includes(
-        c.name
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase(),
-      ),
-  );
-  const aliases = [
-    [/comida|almuerzo|cena|desayuno|food/, "food"],
-    [/taxi|bus|pasaje|transport/, "transport"],
-    [/sueldo|salary/, "salary"],
-    [/salud|farmacia/, "health"],
-  ];
-  const category =
-    found?.id ||
-    aliases.find(
-      ([r, id]) =>
-        r.test(normalized) &&
-        s.categories.some((c) => c.id === id && c.type === type),
-    )?.[1] ||
-    s.categories.find((c) => c.type === type && !c.archived)?.id;
-  return {
-    type,
-    amount: parseMoney(match[1]),
-    date: today(),
-    account: s.accounts.find((a) => !a.archived).id,
-    category,
-    note: sentence.slice(0, 500),
-  };
+export function normalizeText(value) {
+  return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+// Both old ledgers and the Android category picker are supported.
+const aliases = [
+  [/\b(taxi|uber|bus|metro|pasajes?|tren|transporte|transport|cabify|didi|colectivo|autobus)\b/, ["trans", "transport"]],
+  [/\b(farmacia|medicin\w*|medicamentos?|consulta|salud|doctor|hospital|dentista|health)\b/, ["health"]],
+  [/\b(cine|pelicula|netflix|spotify|concierto|ocio|entretenimiento|cinema)\b/, ["fun"]],
+  [/\b(gasolina|combustible|peaje|gasohol|auto|carro|estacionamiento)\b/, ["car", "trans", "transport"]],
+  [/\b(ropa|zapatos?|camisas?|pantalon|zapatillas?)\b/, ["cloth","shopping"]],
+  [/\b(renta|alquiler|hipoteca|arriendo)\b/, ["roller", "home"]],
+  [/\b(luz|agua|gas|electricidad|muebles|hogar)\b/, ["cabinet","home"]],
+  [/\b(internet|celular|telefono|recarga|movil)\b/, ["phone", "home"]],
+  [/\b(viaje|vuelo|vuelos|hotel|airbnb)\b/, ["plane"]],
+  [/\b(libros?|curso|estudios?|colegio|universidad|matricula|educacion)\b/, ["edu", "education"]],
+  [/\b(veterinari\w*|perr[oa]|gat[oa]|mascotas?)\b/, ["pets"]],
+  [/\b(gimnasio|gym|deporte|futbol)\b/, ["sports"]],
+  [/\b(supermercado|mercado|compras?|tienda|shopping)\b/, ["shopping"]],
+  [/\b(comida|almuerzo|cena|desayuno|pizza|restaurante|food|cafe|menu|pan|alimentacion|dining|pollo|tacos?|delivery)\b/, ["food"]],
+  [/\b(bono|bonificacion|comision|aguinaldo)\b/, ["bonus"]],
+  [/\b(inversion\w*|dividendos?|intereses)\b/, ["bag"]],
+  [/\b(freelance|honorarios|proyecto)\b/, ["clock","freelance"]],
+  [/\b(sueldo|salario|nomina|salary|paga)\b/, ["salary"]],
+  [/\b(regalos?)\b/, ["gift"]],
+];
+
+export function detectCategory(categories, sentence, type, label = c => c.name) {
+  const normalized = normalizeText(sentence);
+  const active = categories.filter(c => c.type === type && !c.archived);
+  const words = " " + normalized.replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
+  const direct = active.map(c => [c, normalizeText(label(c)).replace(/[^\p{L}\p{N}]+/gu, " ").trim()])
+    .filter(([, name]) => name && words.includes(" " + name + " "))
+    .sort((a,b) => b[1].length - a[1].length)[0];
+  if (direct) return direct[0];
+  for (const [pattern, keys] of aliases) {
+    if (!pattern.test(normalized)) continue;
+    for (const key of keys) {
+      const category = active.find(c => c.id === key);
+      if (category) return category;
+    }
+  }
+}
+
+export function quickEntry(s, sentence, label, baseDate = today()) {
+  const input = String(sentence).trim();
+  const normalized = normalizeText(input);
+  assert(!/\b(transferi|transferencia|transfiere|transferir)\b/.test(normalized),
+    "Para mover dinero entre cuentas, usa Transferencia.");
+  const amounts = input.match(/\d+(?:[.,]\d+)*/g) || [];
+  assert(amounts.length === 1, amounts.length
+    ? "Indica un solo importe por movimiento."
+    : "Incluye un importe. Por ejemplo, gasté 18,50 en comida.");
+  assert(!/[-−]\s*(?:s\/\.?|[$€])?\s*\d/i.test(input), "Usa un importe positivo.");
+  const amount = parseMoney(amounts[0]);
+  assert(amount > 0, "El importe debe ser mayor que cero.");
+  const type = /\b(ingreso|cobre|recibi|gane|sueldo|salario|nomina|me pagaron|me depositaron|salary|income|earned|bonus)\b/.test(normalized)
+    && !/\b(gaste|pague|compre|spent)\b/.test(normalized) ? "income" : "expense";
+  const category = detectCategory(s.categories, input, type, label)
+    || s.categories.find(c => !c.archived && c.type === type &&
+      (type === "income" ? ["others", "other-income"] : ["other-expense"]).includes(c.id));
+  let date = baseDate;
+  if (/\b(anteayer|ayer|yesterday|hoy|today)\b/.test(normalized)) {
+    const day = new Date();
+    day.setDate(day.getDate() - (/\banteayer\b/.test(normalized) ? 2 : /\b(ayer|yesterday)\b/.test(normalized) ? 1 : 0));
+    date = localDate(day);
+  }
+  const accounts = s.accounts.filter(a => !a.archived);
+  const search = " " + normalized.replace(/[^\p{L}\p{N}]+/gu, " ") + " ";
+  const account = accounts.filter(a => {
+    const name = normalizeText(a.name).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    return name && search.includes(" " + name + " ");
+  }).sort((a,b)=>b.name.length-a.name.length)[0] || accounts[0];
+  return {type, amount, date, account:account.id, category:category?.id, note:input.slice(0,500)};
+}
+
+export function balanceByAccount(s, asOf = "2199-12-31") {
+  const totals = new Map(s.accounts.map(a => [a.id, a.initial]));
+  for (const t of s.transactions) {
+    if (t.date > asOf) continue;
+    const change = t.type === "income" ? t.amount : -t.amount;
+    totals.set(t.account, totals.get(t.account) + change);
+    if (t.type === "transfer") totals.set(t.to, totals.get(t.to) + t.amount);
+  }
+  return totals;
 }

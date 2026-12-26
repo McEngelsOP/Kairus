@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%2286%20235%20321%20321%22%3E%3Crect%20x=%2286%22%20y=%22235%22%20width=%22321%22%20height=%22321%22%20rx=%2264%22%20fill=%22%231a1a1a%22/%3E%3Cg%20style=%22color:%23f5f5f5%22%3E%3Cmask%20id=%22kzm%22%3E%3Crect%20x=%22150%22%20y=%22270%22%20width=%22200%22%20height=%22250%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M207%20335%20217%20447M218%20396%20272%20338M222%20392%20282%20418M215%20456%20290%20448%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%2217%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/mask%3E%3Cpath%20mask=%22url(%23kzm)%22%20fill=%22currentColor%22%20d=%22M160%20298%20312%20283%20333%20490%20315%20480%20301%20494%20285%20482%20269%20496%20253%20484%20237%20498%20221%20486%20205%20500%20190%20488%20180%20508Z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1a1a1a">
 <title>Kairus</title>
@@ -17,16 +18,36 @@
     <header class="top">
       <div class="bar">
         <button class="ib" id="aibtn" aria-label="Asistente"><svg viewBox="0 0 24 24"><path d="M10 4c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8z"/><path d="M19 3v4M17 5h4"/></svg></button>
-        <h1>Kairus</h1>
-        <button class="ib" id="cal" aria-label="Choose month"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></button>
+        <h1 class="brand"><svg class="kz" viewBox="150 270 810 250" height="24" role="img" aria-label="kairus" style="fill:none;stroke:none"><mask id="kzm"><rect x="150" y="270" width="200" height="250" fill="#fff"/><path d="M207 335 217 447M218 396 272 338M222 392 282 418M215 456 290 448" fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></mask><path mask="url(#kzm)" fill="currentColor" d="M160 298 312 283 333 490 315 480 301 494 285 482 269 496 253 484 237 498 221 486 205 500 190 488 180 508Z"/><g fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"><path d="M419 329V475M432 440 480 400M440 428 488 474"/><circle cx="553" cy="437" r="28"/><path d="M586 400V476"/><path d="M645 400V476"/><path d="M706 400V476M706 436C706 412 722 400 744 400"/><path d="M776 400V440a28 28 0 0 0 56 0V400M832 440V476"/><path d="M940 416C930 396 880 396 880 418 880 442 942 436 942 460 942 484 890 484 872 462"/></g><circle cx="645" cy="341" r="21" style="fill:var(--dot,#ffd93d)"/></svg></h1>
+        <button class="ib" id="cal" aria-label="Calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></button>
+      </div>
+      <div class="period">
+        <button class="ib" id="month-prev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="pill" id="pill" aria-expanded="false" aria-controls="months"><span id="pm"></span> <span id="pyr"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="ib" id="month-next" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       </div>
       <div class="sum">
-        <button class="pill" id="pill"><small id="pyr">2026</small><b><span id="pm">Apr</span> <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></b></button>
-        <div class="st"><span>Expenses</span><b id="ne">0.00</b></div>
-        <div class="st"><span>Income</span><b id="ni">0.00</b></div>
-        <div class="st"><span>Balance</span><b id="nb">0.00</b></div>
+        <div class="balance">
+          <div><span>Balance</span><button id="hide-money" aria-label="Ocultar importes de Inicio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-off" d="M3 3l18 18"/></svg></button></div>
+          <b id="nb">0.00</b>
+        </div>
+        <button class="flow income" data-flow="income" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 7v11h11"/></svg>
+          <span>Income</span><b id="ni">0.00</b>
+        </button>
+        <button class="flow expense" data-flow="expense" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>
+          <span>Expenses</span><b id="ne">0.00</b>
+        </button>
       </div>
+      <button id="home-budget" hidden><span></span><span></span><i><i></i></i></button>
     </header>
+    <div class="movements-head">
+      <h2 id="movement-title">Transactions</h2>
+      <button class="ib" id="home-search" aria-label="Search transactions"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15.5 15.5 5.5 5.5"/></svg></button>
+    </div>
+    <button id="filter-reset" hidden><span></span><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <button id="due-alert" hidden></button>
     <div class="list anim" id="list"></div>
   </section>
 
@@ -55,11 +76,11 @@
     <div class="rh"><div class="seg two" id="rseg" style="--s:0"><i></i><button class="on">Analytics</button><button>Accounts</button></div></div>
     <div class="rbody">
       <div class="rp on" id="rn">
-        <div class="card" id="rst" style="--i:0">
+        <div class="card" role="button" tabindex="0" id="rst" style="--i:0">
           <div class="ch"><span>Monthly Statistics - <span id="rsm">Nov</span></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
           <div class="stats"><div><span>Expenses</span><b id="re">0</b></div><div><span>Income</span><b id="ri">0</b></div><div><span>Balance</span><b id="rb">0</b></div></div>
         </div>
-        <div class="card" id="rbd" style="--i:1">
+        <div class="card" role="button" tabindex="0" id="rbd" style="--i:1">
           <div class="ch"><span>Monthly Budget</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
           <div class="bgt">
             <div class="bls">
@@ -70,6 +91,7 @@
             <div class="ring"><b>--</b><span>Budget used</span></div>
           </div>
         </div>
+        <section id="spending-breakdown" hidden><h3>Gastos por categoría</h3><div></div></section>
       </div>
       <div class="rp" id="ra">
         <div class="nw" style="--i:0">
@@ -79,7 +101,7 @@
         </div>
         <div class="btns" style="--i:1"><button id="aa">Add Account</button><button id="ma">Manage Accounts</button></div>
         <ul class="so account-balances" id="report-accounts" aria-label="Account balances"></ul>
-        <a class="hw" id="rhow" style="--i:2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>How to use accounts</a>
+        <button class="hw" id="rhow" style="--i:2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>How to use accounts</button>
       </div>
     </div>
   </section>
@@ -101,6 +123,8 @@
       <section class="profile-group" style="--i:4">
         <h3>Preferences</h3>
         <div class="pl">
+          <button id="profile-model" class="android-only"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg><span>Modelo local</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button id="profile-feedback" ><svg viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg><span>Sonido y movimiento</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
           <button id="profile-budget"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Monthly budget</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
           <button id="profile-reminders"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span>Reminders</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
           <button id="profile-recurring"><svg viewBox="0 0 24 24"><path d="M4 8a8 8 0 0 1 13-3M20 16a8 8 0 0 1-13 3M17 2v3h-3M7 22v-3h3"/></svg><span>Recurring transactions</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -110,6 +134,7 @@
       <section class="profile-group" style="--i:5">
         <h3>Data and backups</h3>
         <div class="pl">
+          <button id="profile-google" class="android-only"><svg viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-1-9.9A7 7 0 0 1 18.5 9a4.5 4.5 0 0 1-.5 9H6Z"/><path d="m9 13 2 2 4-4"/></svg><span>Servicios de Google</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
           <button id="profile-export"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Export to Excel</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
           <button id="profile-backup"><svg viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1-.5 8zM12 11v5M9.500 13.500 12 11l2.500 2.500"/></svg><span>Backup &amp; restore</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>
@@ -155,13 +180,13 @@
     <button class="ai" id="ai"><b>K<svg viewBox="0 0 24 24"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg></b><span>Registro rápido</span><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <div class="kp" id="kp">
       <div class="kt"><button class="acct" id="acb" aria-label="Account"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="1.5"/><path d="M6 16c.5-1.5 4.5-1.5 5 0M14 10h4M14 14h4"/></svg><span id="draft-account"></span></button><output id="amt">0</output></div>
-      <label class="note"><span>Note :</span><input id="nt" placeholder="Enter a note..." autocomplete="off"><button type="button" id="cam" aria-label="Photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></label>
+      <label class="note"><span>Note :</span><input id="nt" enterkeyhint="done" placeholder="Enter a note..." autocomplete="off"><button type="button" id="cam" aria-label="Photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></label>
       <div class="keys" id="keys"></div>
     </div>
     <div class="accb" id="accb"></div>
-    <div class="acc" id="acc">
+    <div class="acc" id="acc" inert>
       <header><button class="ib" id="xa" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3>Accounts</h3><button class="ib" id="pa" aria-label="New account"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></header>
-      <div class="nor"><svg viewBox="0 0 24 24"><path d="M7 3h11a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h3V5a2 2 0 0 1 1-2zM10 8h6M10 12h6"/></svg>No records<a id="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>How to use accounts</a></div>
+      <div class="nor"><svg viewBox="0 0 24 24"><path d="M7 3h11a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h3V5a2 2 0 0 1 1-2zM10 8h6M10 12h6"/></svg>No records<button id="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>How to use accounts</button></div>
     </div>
   </div>
 
@@ -187,7 +212,7 @@
     <div class="cldw" id="cldw" aria-hidden="true"></div>
     <div class="clw" id="clw"></div>
     <div class="cdt">
-      <button type="button" class="cl-search" id="search-movements">Search transactions</button>
+      <button type="button" class="cl-search" id="search-movements" aria-label="Buscar movimientos">Search transactions</button>
       <div class="cdh" id="cdh"></div>
       <div class="cdl in" id="cdl" aria-live="polite"></div>
     </div>
@@ -247,6 +272,7 @@
       </div>
       <label class="ax-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ax-search" type="search" placeholder="Search" autocomplete="off" aria-label="Search"></label>
     </header>
+    <button class="android-only" id="ax-model"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3m-5 6h4"/></svg><span>Descargar modelo local</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     <div class="ax-m">
       <div class="ax-hero">
         <div class="ax-logo"><svg viewBox="398 307 565 193" role="img" aria-label="Kairus"><g class="wordmark-letter"><path d="M418.5 327.5V477.5"/><path d="M481 400L428 424L485 477"/><path d="M597 437a40.5 40.5 0 1 0-81 0a40.5 40.5 0 1 0 81 0"/><path d="M597 396.5V477.5"/><path d="M644.5 396.5V477.5"/><path d="M704 477.5V420C704 405 712 397 730 397C752 397 765 408 765 430V445C765 465 780 477 805 477C832 477 848 465 848 445V397"/><path d="M937 412C928 400 910 396 895 396C875 396 868 410 880 420C890 428 915 428 928 436C945 446 940 477 905 477C890 477 882 470 880 460"/></g><circle class="wordmark-dot" cx="644" cy="341" r="21"/></svg></div>
@@ -265,7 +291,7 @@
     <div class="ax-c">
       <div class="ax-box" id="ax-box">
         <button class="ib" id="ax-mic" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <textarea id="ax-prompt" rows="2" placeholder="Ask about your finances or how to use the app…" aria-label="Message"></textarea>
+        <textarea id="ax-prompt" maxlength="700" rows="2" placeholder="Ask about your finances or how to use the app…" aria-label="Message"></textarea>
         <button class="ax-send" id="ax-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
       </div>
     </div>
@@ -273,7 +299,7 @@
 
   <!-- Selector de mes -->
   <div class="bd" id="bd"></div>
-  <div class="sheet">
+  <div class="sheet" role="dialog" aria-labelledby="yl" inert>
     <div class="grab"></div>
     <div class="yr">
       <button class="ib" id="yp" aria-label="Previous year"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -282,11 +308,12 @@
     </div>
     <div class="months" id="months"></div>
   </div>
-  <section class="sub" id="local-sheet" role="dialog" aria-labelledby="local-title" inert>
+  <section class="sub" id="local-sheet" role="dialog" aria-modal="true" aria-labelledby="local-title" inert>
     <div class="sh"><div class="bar"><button class="ib" id="local-back" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1 id="local-title"></h1></div></div>
     <div class="sbody" id="local-body"></div>
   </section>
   <div class="toast" id="toast" role="status"></div>
+  <div id="snackbar" hidden><span>Movimiento eliminado</span><button>Deshacer</button></div>
 </div>
 
 

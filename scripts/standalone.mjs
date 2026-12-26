@@ -19,6 +19,7 @@ const digest = createHash("sha256").update(script).digest("base64");
 const css = (await Promise.all([
   readFile("src/original.css", "utf8"),
   readFile("src/local-panels.css", "utf8"),
+  readFile("src/android.css", "utf8"),
 ])).join("\n");
 const html = (await readFile("index.html", "utf8"))
   .replace(

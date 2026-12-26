@@ -1,6 +1,6 @@
 {
   "name": "kairus",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check src/original.js && node --check src/model.js && node --check src/storage.js && node --check src/backup-file.js && node --check src/workbook.js",
+    "check": "node --check src/original.js && node --check src/model.js && node --check src/assistant.js && node --check src/device.js && node --check src/model-panel.js && node --check src/storage.js && node --check src/backup-file.js && node --check src/workbook.js && node --check scripts/standalone.mjs",
     "mobile:android": "npm run build && node scripts/native.mjs android",
     "mobile:ios": "npm run build && node scripts/native.mjs ios",
     "android:apk": "npm run mobile:android && cd android && ./gradlew assembleDebug",
@@ -36,4 +36,3 @@
     "vite": "^7.2.0"
   }
 }
-
