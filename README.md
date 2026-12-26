@@ -2,7 +2,7 @@
 
 Esta rama incluye el código listo para compilar desde la raíz y una versión web autónoma en [Kairus.html](Kairus.html). Los archivos ZIP y los flujos de compilación anteriores corresponden a versiones históricas. La [versión publicada 4.0.0](https://github.com/McEngelsOP/Kairus/releases/tag/v4.0.0) sigue disponible.
 
-**Antes de instalar un APK de prueba sobre una versión anterior**, guarda tu registro desde **Yo → Copia y restauración** y comprueba que puedes seleccionar el archivo. Una firma diferente impide actualizar directamente y desinstalar borra los datos privados del teléfono.
+**Para probar la 4.1.0 junto a la versión estable**, instala `Kairus-4.1.0-Prueba.apk`. Aparece como **Kairus Prueba** y tiene su propio almacenamiento. Mantén instalada la 4.0.0. Para probar tus datos, guarda una copia desde **Yo → Copia y restauración** en la versión estable y restáurala en **Kairus Prueba**. Cada app conserva sus movimientos por separado.
 
 ## Novedades
 
@@ -60,10 +60,14 @@ Requiere Node.js 22 o superior, JDK 21 y Android SDK 36.
 
 ```bash
 npm ci
-npm run android:apk
+npm run mobile:android
+cd android
+./gradlew :app:assemblePreview :app:testPreviewUnitTest
 ```
 
-El APK de prueba se genera en `android/app/build/outputs/apk/debug/app-debug.apk`. El proyecto puede abrirse con `npm run android:open`. Para distribuir versiones de lanzamiento, configura la firma en Android Studio. Si Android rechaza la actualización por una diferencia de firma, guarda primero una copia de seguridad en la versión anterior antes de desinstalarla.
+El APK de prueba se genera en `android/app/build/outputs/apk/preview/app-preview.apk`. Esta variante usa el identificador `com.mcengels.kairus.preview` y la clave local de depuración. La depuración de la app está desactivada. Para actualizar una instalación de prueba hay que conservar su clave de firma.
+
+El comando `npm run android:apk` desde la raíz genera el APK de desarrollo con el identificador de la versión estable. Una firma diferente impide actualizar directamente esa versión. Desinstalarla borra los datos privados del teléfono.
 
 ## iOS
 

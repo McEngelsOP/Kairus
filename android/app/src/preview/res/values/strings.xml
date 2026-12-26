@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kairus Prueba</string>
+    <string name="title_activity_main">Kairus Prueba</string>
+    <string name="package_name">com.mcengels.kairus.preview</string>
+    <string name="custom_url_scheme">com.mcengels.kairus.preview</string>
+</resources>
