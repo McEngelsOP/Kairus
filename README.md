@@ -1,6 +1,39 @@
-# Kairus
+# Kairus 4.1.0 para Android
 
-[Descargar Kairus 4.0.0 desde GitHub Releases](https://github.com/McEngelsOP/Kairus/releases/tag/v4.0.0).
+Esta rama incluye el código listo para compilar desde la raíz y una versión web autónoma en [Kairus.html](Kairus.html). Los archivos ZIP y los flujos de compilación anteriores corresponden a versiones históricas. La [versión publicada 4.0.0](https://github.com/McEngelsOP/Kairus/releases/tag/v4.0.0) sigue disponible.
+
+**Antes de instalar un APK de prueba sobre una versión anterior**, guarda tu registro desde **Yo → Copia y restauración** y comprueba que puedes seleccionar el archivo. Una firma diferente impide actualizar directamente y desinstalar borra los datos privados del teléfono.
+
+## Novedades
+
+- Toca Ingresos o Gastos para filtrar. El ojo oculta los importes y las notas de Inicio. El calendario y los informes conservan sus importes visibles.
+- Usa **+ → Registro rápido** y escribe «Gasté 18,50 en taxi ayer». Revisa categoría, fecha y cuenta antes de guardar. Al cambiar de tipo se conservan el importe y la nota.
+- Toca un movimiento para editarlo, duplicarlo con fecha de hoy o eliminarlo. Tienes unos segundos para deshacer el borrado. Los duplicados se revisan antes de guardar y omiten el comprobante y la repetición.
+- Consulta tu presupuesto en Inicio y revisa los próximos pagos vencidos. Pulsa una categoría en Gráficos o Informes para ver sus movimientos.
+- En **Yo → Sonido y movimiento** puedes desactivar la respuesta táctil, activar sonidos o reducir las animaciones. Kairus también respeta la preferencia de movimiento del sistema.
+- Se conservan los iconos de la app, el logo y el logotipo originales. El prototipo Lumi queda fuera de la aplicación.
+
+## Asistente y modelo en el teléfono
+
+Las consultas de gastos, ingresos, categorías y presupuesto se resuelven en el dispositivo mediante los movimientos registrados. Para pedir orientación general, abre **Yo → Modelo local** o toca el acceso del asistente. Pulsa **Descargar · 547 MB**. Puedes pausar, reanudar, descartar el archivo parcial o eliminar el modelo instalado sin tocar tus movimientos.
+
+Requiere Android 8 o superior, un proceso de 64 bits, aproximadamente 3 GB de RAM como mínimo y 1,2 GB libres para el archivo y la caché de ejecución. Se recomienda Wi-Fi y mantener la app abierta durante la descarga. Si el proceso se cierra, vuelve al mismo menú para reanudarla. Si el servidor no acepta una descarga parcial, el archivo se vuelve a descargar. El rendimiento y la compatibilidad dependen de la memoria libre y del procesador.
+
+El archivo [Qwen 2.5 0.5B Instruct, cuantizado a 8 bits](https://huggingface.co/litert-community/Qwen2.5-0.5B-Instruct/tree/49bfd323c25c9dae2118906e1f3ffd16e0729b13) se descarga desde Hugging Face por HTTPS. Kairus verifica los 546 660 344 bytes y el SHA-256 `e608953f169aeb1bd7b9155fec2559825e08453fc209b84eda3a781ed0452fd2` antes de instalarlo en almacenamiento privado. El modelo se ejecuta con Google MediaPipe en la CPU. Solo recibe la pregunta escrita e instrucciones generales. No accede al registro ni se incluye en la copia de seguridad. Las respuestas generadas pueden contener errores.
+
+## Servicios de Google en Android
+
+En **Yo → Servicios de Google** eliges qué abrir. Cada acción comunica un archivo o un evento a la aplicación correspondiente mediante un intent de Android. La app de destino gestiona la cuenta, la ubicación y la confirmación. Si no está instalada, Android ofrece el selector de aplicaciones compatibles.
+
+| Servicio | Qué recibe |
+| --- | --- |
+| Google Drive | Una copia `.kairus` con tus datos y comprobantes. El archivo no está cifrado. |
+| Hojas de cálculo de Google | Un libro `.xlsx` con los movimientos y cuentas para abrirlo o guardarlo. |
+| Google Calendar | Una propuesta de evento diario a la hora elegida, sin importes. Revisa la frecuencia y las alertas antes de guardar. |
+
+No hay sincronización automática ni claves de API incluidas. Solo se comparte el archivo seleccionado con acceso temporal de lectura. Los archivos de exportación permanecen en la caché privada y se limpian al iniciar la aplicación una vez transcurridas 24 horas.
+
+## Registro local
 
 App móvil de registro de gastos, ingresos y transferencias para Android e iOS. La interfaz parte de `reference/money-tracker.html`. Conserva el diseño, los iconos, la navegación, el calendario y el teclado de ese prototipo.
 
@@ -50,18 +83,27 @@ Selecciona el equipo de firma en Xcode para instalar en un iPhone autorizado. La
 npm ci
 npm run check
 npm test
+npm run mobile:android
+cd android
+./gradlew :app:testDebugUnitTest :app:assembleDebug
 ```
 
 `index.html` y `src/original.css` contienen la interfaz del prototipo. `src/original.js` conecta los controles con `src/model.js` y `src/storage.js`. Los comandos móviles empaquetan esos recursos y los sincronizan en `android/` e `ios/`.
 
+Con un dispositivo de prueba conectado, `./gradlew :app:connectedDebugAndroidTest` verifica el paquete y ejecuta una consulta sin conexión si ya se descargó el modelo en ese dispositivo. Si falta, la prueba de inferencia se omite.
+
 ## Archivo HTML
 
-Descarga `Kairus.html` desde Releases y ábrelo con un navegador. El archivo incluye la interfaz y el código completo, funciona sin conexión y guarda sus datos en ese navegador. Usa **Yo → Copia y restauración** para trasladar el registro a otro navegador o a la app instalada. En el HTML, los recordatorios se descargan como un archivo de calendario.
+Descarga `Kairus.html` de esta rama y ábrelo con un navegador. La versión anterior se conserva en [reference/Kairus-4.0.0.html](reference/Kairus-4.0.0.html). Si usabas ese prototipo, conserva el archivo y tus datos originales. No se migran automáticamente. Los accesos nativos a Google y al modelo requieren la app Android. El archivo incluye la interfaz y el código completo, funciona sin conexión y guarda sus datos en ese navegador. Usa **Yo → Copia y restauración** para trasladar el registro a otro navegador o a la app instalada. En el HTML, los recordatorios se descargan como un archivo de calendario.
 
-Para regenerar el archivo desde el código:
+Para regenerar el archivo desde el código ejecuta
 
 ```bash
 npm ci
 npm run build:html
 ```
 
+
+### Pruebas de interfaz táctil
+
+Ejecuta `npx playwright install chromium` una vez y después `npm run test:mobile`. También puedes indicar la ruta de un Chromium instalado en la variable `CHROMIUM_PATH`. Las pruebas ejecutan la compilación web en 320 × 640 y 360 × 800 con toques, con y sin movimiento reducido. Usan datos ficticios y simulan el puente nativo para comprobar las solicitudes a Drive, Hojas de cálculo, Calendar y el modelo. La prueba de inferencia en Android es independiente.

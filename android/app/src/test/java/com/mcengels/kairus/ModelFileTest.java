@@ -32,6 +32,18 @@ public class ModelFileTest {
         assertThrows(InterruptedIOException.class, () -> ModelFile.sha256(file, () -> true));
     }
 
+    @Test public void clearsOnlyTheModelsOwnWeightCache() throws Exception {
+        ModelFile model = new ModelFile(files.getRoot());
+        File cache = files.newFolder("cache");
+        File weights = new File(cache, new File(model.path()).getName() + ".xnnpack_cache_123");
+        File other = new File(cache, "other.task.xnnpack_cache_123");
+        assertTrue(weights.createNewFile());
+        assertTrue(other.createNewFile());
+        model.clearWeights(cache);
+        assertFalse(weights.exists());
+        assertTrue(other.exists());
+    }
+
     @Test public void aTruncatedInstallationCannotRun() throws Exception {
         ModelFile model = new ModelFile(files.getRoot());
         File file = new File(model.path());

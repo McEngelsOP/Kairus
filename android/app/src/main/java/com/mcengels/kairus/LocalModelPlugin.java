@@ -94,6 +94,7 @@ public class LocalModelPlugin extends Plugin {
     public void remove(PluginCall call) {
         if (!busy.compareAndSet(false, true)) { call.reject("Espera a que termine la operación."); return; }
         try {
+            model.clearWeights(getContext().getCacheDir());
             model.remove();
             call.resolve(state());
         } catch (IOException e) {

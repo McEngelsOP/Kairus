@@ -16,7 +16,8 @@
     "android:apk": "npm run mobile:android && cd android && ./gradlew assembleDebug",
     "android:open": "cap open android",
     "ios:open": "cap open ios",
-    "build:html": "node scripts/standalone.mjs"
+    "build:html": "node scripts/standalone.mjs",
+    "test:mobile": "npm run build && node --test tests/mobile.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^8.0.0",
@@ -32,6 +33,7 @@
     "@capacitor/cli": "8.6.0",
     "@capacitor/ios": "8.6.0",
     "esbuild": "0.28.2",
+    "playwright": "^1.58.2",
     "prettier": "^3.6.2",
     "vite": "^7.2.0"
   }

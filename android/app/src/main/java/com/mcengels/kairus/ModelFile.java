@@ -44,6 +44,13 @@ final class ModelFile {
         discard(installed);
     }
 
+    // MediaPipe puts packed CPU weights alongside the application's other caches.
+    void clearWeights(File cache) throws IOException {
+        String prefix = installed.getName() + ".xnnpack_cache_";
+        File[] files = cache.listFiles((dir, name) -> name.startsWith(prefix));
+        if (files != null) for (File file : files) if (file.isFile()) discard(file);
+    }
+
     private static void check(BooleanSupplier stopped) throws InterruptedIOException {
         if (stopped.getAsBoolean() || Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
     }
@@ -71,8 +78,8 @@ final class ModelFile {
                 }
                 long expected = connection.getContentLengthLong();
                 if (expected >= 0 && expected != SIZE - offset) throw new IOException("Tamaño de modelo inesperado.");
-                if (partial.getParentFile().getUsableSpace() + partial.length() < SIZE + 160_000_000L)
-                    throw new IOException("Libera al menos 710 MB para instalar el modelo.");
+                if (partial.getParentFile().getUsableSpace() + partial.length() < 1_200_000_000L)
+                    throw new IOException("Deja 1,2 GB libres para el modelo y su caché.");
                 check(stopped);
                 try (BufferedInputStream input = new BufferedInputStream(connection.getInputStream());
                      FileOutputStream output = new FileOutputStream(partial, offset != 0)) {
