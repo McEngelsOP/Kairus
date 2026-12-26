@@ -1,0 +1,119 @@
+/* Extensiones para controles que no tenían una pantalla en el prototipo. */
+#local-sheet { z-index: 55; }
+#local-sheet .bar h1 { max-width: calc(100% - 95px); overflow: hidden; text-overflow: ellipsis; }
+.local-form { display: grid; gap: 12px; }
+.local-field { display: grid; gap: 8px; margin-block: 12px; color: var(--tx); }
+.local-field input, .local-field select, #receipt-file {
+  width: 100%; min-height: 46px; border: 1px solid var(--line);
+  border-radius: 14px; background: #1c1c1c; color: var(--tx);
+  font: inherit; font-size: 16px; padding: 8px 12px; color-scheme: dark;
+}
+.local-note { line-height: 1.5; color: var(--mut); overflow-wrap: anywhere; }
+.local-receipt { display: block; max-width: 100%; max-height: 50dvh; margin: 12px auto; object-fit: contain; }
+.local-picker { margin: 0 12px 16px; overflow: auto; }
+.local-picker button, #local-body .so button { justify-content: space-between; overflow-wrap: anywhere; }
+.local-picker small { color: var(--mut); flex-shrink: 0; }
+.local-row { width: 100%; text-align: left; gap: 12px; }
+.local-row .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.local-row .nm small { display: block; color: var(--mut); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.local-row .am { flex-shrink: 0; font-size: clamp(13px,4vw,17px); }
+.local-plot { width: 100%; min-width: 0; display: grid; gap: 8px; }
+.local-plot h3 { font-size: 15px; }
+.local-bars { display: flex; align-items: stretch; height: 115px; gap: 3px; }
+.local-bars button { flex: 1; min-width: 0; padding: 0; display: flex; align-items: end; }
+.local-bars i { background: var(--y); border-radius: 3px 3px 0 0; width: 100%; }
+.local-plot small, .local-rule p { color: var(--mut); }
+.local-rule { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.local-rule p { margin: 5px 0; }
+.local-rule-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.local-rule-actions button { padding: 8px; min-height: 44px; border-radius: 10px; background: #303030; }
+.local-message { margin: 12px 0; padding: 12px; border-radius: 12px; background: #262626; white-space: pre-wrap; overflow-wrap: anywhere; }
+.local-question { margin-left: 30px; background: #38342a; }
+#cam.attached, #rec.attached { color: var(--y); }
+#toast { max-width: calc(100% - 24px); white-space: normal; text-align: center; }
+#nt { font-size: 16px; }
+/* Durante el teclado, la barra flotante queda detrás de los controles. */
+.app.addon .dock { pointer-events: none; }
+.app.addon:not(:has(.add.sel, .add.aopen)) .dock .act { pointer-events: auto; }
+.app.addon:has(.add.sel, .add.aopen) .dock .act { pointer-events: none; }
+/* Una pantalla que está saliendo sigue animándose sin recibir toques. */
+.view:not(.on), .rp:not(.on), .pn:not(.on) { pointer-events: none; }
+
+/* Encabezados, perfil y análisis en pantallas de teléfono. */
+.app[data-native] { max-width: none; max-height: none; border-radius: 0; }
+#aibtn { color: var(--y); }
+.top .ib, .ax-r .ib, #local-sheet .ib { width: 44px; height: 44px; }
+.ax-s input, .ax-box textarea { font-size: 16px; }
+#rseg { width: 100%; min-height: 44px; margin-inline: auto; }
+#rn .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+#rn .stats span, #rn .bl span { font-size: clamp(13px, 4vw, 17px); }
+#rn .stats b, #rn .bl b { font-size: clamp(14px, 4.35vw, 20px); overflow-wrap: anywhere; }
+#rn .bl { align-items: baseline; gap: 8px; }
+#rn .bl b { min-width: 0; text-align: end; }
+#rn .bgt { gap: clamp(10px, 3.5vw, 16px); }
+#rn .ring {
+  width: clamp(74px, 24vw, 98px); height: auto; aspect-ratio: 1;
+  text-align: center; padding: 5px; line-height: 1.2;
+}
+#rn .ch { gap: 8px; }
+#rn .ch svg { flex: none; }
+
+.pf { padding-bottom: calc(100px + var(--ka-safe-bottom)); }
+.pf-title { margin: 0 0 14px; padding: 8px 0; font-size: 18px; text-align: center; }
+.pf .me {
+  padding: 14px; gap: 14px; background: #1c1c1c;
+  border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px;
+}
+.pf .me > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+.pf .av { flex: none; width: 52px; height: 52px; font-size: 23px; }
+.pf .pst { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px 4px; }
+.pf .pst span { display: block; line-height: 1.3; padding: 2px 4px 0; }
+.profile-group { margin-top: 18px; }
+.profile-group h3 { margin: 0 0 7px 3px; color: var(--mut); font-size: 13px; font-weight: 600; }
+.profile-group .pl { margin-top: 0; }
+.profile-group .pl button { gap: 10px; min-height: 50px; height: auto; padding: 12px; font-size: 15px; }
+.profile-group .pl em { max-width: 33%; font-size: 13px; }
+
+.file-panel { display: grid; gap: 14px; padding: 4px 0 16px; }
+.file-card {
+  display: grid; gap: 10px; padding: 15px; border-radius: 16px;
+  border: 1px solid var(--line); background: #1c1c1c;
+}
+.file-card h2 { font-size: 16px; }
+.file-card p, .file-card li { color: var(--mut); font-size: 14px; line-height: 1.5; }
+.file-card ul { padding-left: 18px; }
+.file-panel .nmb, .file-panel .file-secondary { width: 100%; min-height: 48px; margin: 0; }
+.file-secondary {
+  border: 1px solid #474747; border-radius: 14px; padding: 9px 14px;
+  font-weight: 600; text-align: center;
+}
+.file-secondary:active { background: #ffffff12; }
+#restore-warning { color: var(--tx); }
+
+.search-reset { width: 100%; margin-top: 12px; }
+.file-panel button:disabled { opacity: .65; cursor: wait; }
+
+.ax-logo .wordmark-letter {
+  fill: none; stroke: var(--tx); stroke-width: 27;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.ax-logo .wordmark-dot { fill: var(--y); }
+.ax-logo { width: clamp(126px, 42vw, 164px); }
+.ax.on .ax-logo { animation: up .32s .1s var(--ease) both; }
+.cl-search { display: block; min-height: 44px; margin: 2px 16px 0 auto; color: var(--mut); font-size: 13px; }
+
+/* La cuenta elegida queda visible junto al importe. */
+.kt { gap: 10px; }
+.kt #acb {
+  display: flex; align-items: center; gap: 6px; width: auto; max-width: 47%;
+  min-width: 0; height: 44px; padding: 0 9px; font-size: 13px;
+}
+#draft-account { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kt #acb svg { flex: none; }
+.kt #amt { min-width: 0; text-align: end; overflow-wrap: anywhere; }
+#account-picker button[aria-pressed="true"] { color: var(--y); background: #ffd93d0d; }
+.account-balances { margin: 14px 16px 0; padding: 0; list-style: none; }
+.account-balances li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 14px; }
+.account-balances li + li { border-top: 1px solid var(--line); }
+.account-balances span { min-width: 0; overflow-wrap: anywhere; }
+.account-balances b { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; }

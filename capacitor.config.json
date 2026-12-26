@@ -1,0 +1,9 @@
+{
+  "appId": "com.mcengels.kairus",
+  "appName": "Kairus",
+  "webDir": "dist",
+  "backgroundColor": "#1a1a1a",
+  "android": { "backgroundColor": "#1a1a1a", "allowMixedContent": false },
+  "ios": { "backgroundColor": "#1a1a1a", "contentInset": "never" },
+  "plugins": { "LocalNotifications": { "iconColor": "#ffd93d" } }
+}

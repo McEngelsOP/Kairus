@@ -1,0 +1,39 @@
+{
+  "name": "kairus",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/original.js && node --check src/model.js && node --check src/storage.js && node --check src/backup-file.js && node --check src/workbook.js",
+    "mobile:android": "npm run build && node scripts/native.mjs android",
+    "mobile:ios": "npm run build && node scripts/native.mjs ios",
+    "android:apk": "npm run mobile:android && cd android && ./gradlew assembleDebug",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios",
+    "build:html": "node scripts/standalone.mjs"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "fflate": "0.8.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/cli": "8.6.0",
+    "@capacitor/ios": "8.6.0",
+    "esbuild": "0.28.2",
+    "prettier": "^3.6.2",
+    "vite": "^7.2.0"
+  }
+}
+

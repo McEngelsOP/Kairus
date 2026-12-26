@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1a1a">
+<title>Kairus</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+
+</head>
+<body>
+<div class="app" id="app" inert>
+
+  <!-- ===== HOME (gastos) ===== -->
+  <section class="view on" id="v-home">
+    <header class="top">
+      <div class="bar">
+        <button class="ib" id="aibtn" aria-label="Asistente"><svg viewBox="0 0 24 24"><path d="M10 4c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8z"/><path d="M19 3v4M17 5h4"/></svg></button>
+        <h1>Kairus</h1>
+        <button class="ib" id="cal" aria-label="Choose month"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></button>
+      </div>
+      <div class="sum">
+        <button class="pill" id="pill"><small id="pyr">2026</small><b><span id="pm">Apr</span> <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></b></button>
+        <div class="st"><span>Expenses</span><b id="ne">0.00</b></div>
+        <div class="st"><span>Income</span><b id="ni">0.00</b></div>
+        <div class="st"><span>Balance</span><b id="nb">0.00</b></div>
+      </div>
+    </header>
+    <div class="list anim" id="list"></div>
+  </section>
+
+  <!-- ===== CHARTS ===== -->
+  <section class="view" id="v-charts">
+    <header class="ch-top">
+      <div class="ch-bar">
+        <div class="seg two" id="cseg" style="--s:0"><i></i><button class="on">Gastos</button><button>Ingresos</button></div>
+        <button class="ib" id="ccal" aria-label="Choose month"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></button>
+      </div>
+      <div class="ch-tabs" id="ctabs"><div class="ch-ind" id="cind" style="--i:3"></div></div>
+    </header>
+    <div class="ch-body" id="cbody">
+      <div class="ch-pg" id="cpg">
+        <div class="ch-pgi" id="cp1"></div>
+        <div class="ch-pgi" id="cp2"></div>
+        <div class="ch-pgi" id="cp3"></div>
+      </div>
+      <div class="ch-dots" id="cdots"><button class="ch-d on" aria-label="Chart 1"><i></i></button><button class="ch-d" aria-label="Chart 2"><i></i></button><button class="ch-d" aria-label="Chart 3"><i></i></button></div>
+      <div class="ch-list" id="clist"></div>
+    </div>
+  </section>
+
+  <!-- ===== REPORTS: tu sección aquí ===== -->
+  <section class="view" id="v-reports">
+    <div class="rh"><div class="seg two" id="rseg" style="--s:0"><i></i><button class="on">Analytics</button><button>Accounts</button></div></div>
+    <div class="rbody">
+      <div class="rp on" id="rn">
+        <div class="card" id="rst" style="--i:0">
+          <div class="ch"><span>Monthly Statistics - <span id="rsm">Nov</span></span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+          <div class="stats"><div><span>Expenses</span><b id="re">0</b></div><div><span>Income</span><b id="ri">0</b></div><div><span>Balance</span><b id="rb">0</b></div></div>
+        </div>
+        <div class="card" id="rbd" style="--i:1">
+          <div class="ch"><span>Monthly Budget</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+          <div class="bgt">
+            <div class="bls">
+              <div class="bl"><span>Budget :</span><b>0</b></div>
+              <div class="bl"><span>Expenses :</span><b id="rbe">0</b></div>
+              <div class="bl r"><span>Remaining :</span><b>0</b></div>
+            </div>
+            <div class="ring"><b>--</b><span>Budget used</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="rp" id="ra">
+        <div class="nw" style="--i:0">
+          <span>Net Worth</span><b>0</b>
+          <svg class="bagi" viewBox="0 0 120 90"><path d="M24 14c4-7 15-9 19-2l6 4c3 2 3 5 1 7 19 8 25 23 17 39-4 8-14 12-24 12H25C11 74 4 62 8 48c3-12 10-19 20-23-3-3-3-8-4-11z"/><ellipse cx="96" cy="56" rx="22" ry="8"/><ellipse cx="96" cy="48" rx="22" ry="8"/><ellipse cx="96" cy="40" rx="22" ry="8"/><ellipse cx="72" cy="74" rx="22" ry="8"/><ellipse cx="72" cy="66" rx="22" ry="8"/></svg>
+          <div class="ab"><div><span>Assets</span><b>0</b></div><div><span>Liabilities</span><b>0</b></div></div>
+        </div>
+        <div class="btns" style="--i:1"><button id="aa">Add Account</button><button id="ma">Manage Accounts</button></div>
+        <ul class="so account-balances" id="report-accounts" aria-label="Account balances"></ul>
+        <a class="hw" id="rhow" style="--i:2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>How to use accounts</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROFILE: tu sección aquí ===== -->
+  <section class="view" id="v-profile">
+    <div class="pf">
+      <h2 class="pf-title" style="--i:0">Profile</h2>
+      <div class="me" style="--i:1"><div class="av">G</div><div><b>Guest</b><span>Data stored on this device</span></div></div>
+      <div class="pst" style="--i:2"><div><b id="fn">0</b><span>Transactions</span></div><div><b id="fd">0</b><span>Active days</span></div><div><b id="fc">0</b><span>Categories</span></div></div>
+      <section class="profile-group" style="--i:3">
+        <h3>Profile account</h3>
+        <div class="pl">
+          <button id="pnm"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Nickname</span><em id="pv-nm"></em><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button id="pln"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>Language</span><em id="pv-lg"></em><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button id="profile-currency"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.500-1.500-2.500-1.500-1.400 0-2.500.8-2.500 2s1.100 1.700 2.500 2 2.500.8 2.500 2-1.100 2-2.500 2c-1 0-2-.5-2.500-1.500M12 6.500V8M12 16v1.500"/></svg><span>Currency</span><em id="pv-cu"></em><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </section>
+      <section class="profile-group" style="--i:4">
+        <h3>Preferences</h3>
+        <div class="pl">
+          <button id="profile-budget"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>Monthly budget</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button id="profile-reminders"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span>Reminders</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button id="profile-recurring"><svg viewBox="0 0 24 24"><path d="M4 8a8 8 0 0 1 13-3M20 16a8 8 0 0 1-13 3M17 2v3h-3M7 22v-3h3"/></svg><span>Recurring transactions</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button id="pic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s0-2.500 1.500-2.500H17a4 4 0 0 0 4-4c0-5-4-9.500-9-9.500z"/><path d="M7.500 11h.01M10 7.500h.01M14.500 7.500h.01M17 11h.01"/></svg><span>Icon</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </section>
+      <section class="profile-group" style="--i:5">
+        <h3>Data and backups</h3>
+        <div class="pl">
+          <button id="profile-export"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Export to Excel</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button id="profile-backup"><svg viewBox="0 0 24 24"><path d="M7 18a4.500 4.500 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1-.5 8zM12 11v5M9.500 13.500 12 11l2.500 2.500"/></svg><span>Backup &amp; restore</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </section>
+      <section class="profile-group" style="--i:6">
+        <h3>Information</h3>
+        <div class="pl">
+          <button id="profile-about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500h.01"/></svg><span>About</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===== Barra inferior flotante ===== -->
+  <nav class="dock" aria-label="Navegación">
+    <div class="dbar">
+      <div class="ind" id="ind" style="--i:0"><div class="slide" id="slide"></div></div>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-i="0" aria-label="Inicio"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg><span>Inicio</span></button>
+        <button class="tab" data-i="1" aria-label="Gráficos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg><span>Gráficos</span></button>
+        <button class="tab" data-i="2" aria-label="Informes"><svg viewBox="0 0 24 24"><path d="M7 3h11a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h3V5a2 2 0 0 1 1-2zM10 8h6M10 12h6"/></svg><span>Informes</span></button>
+        <button class="tab" data-i="3" aria-label="Yo"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Yo</span></button>
+      </div>
+    </div>
+    <button class="act" id="fab" aria-label="Añadir" aria-expanded="false" aria-controls="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </nav>
+
+  <!-- ===== Pantalla Add (botón +) ===== -->
+  <div class="add" id="add" inert>
+    <div class="ah">
+      <div class="ar"><button id="cx">Cancel</button><h2>Add</h2><button class="ib" id="rec" aria-label="Recurring"><svg viewBox="0 0 24 24"><g class="r1"><path d="M5 3h9a2 2 0 0 1 2 2v3M5 3a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h5M7 9l1 1 2-2M7 14l1 1 2-2"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2l1.5 1"/></g><g class="r2"><path d="M4 8a8 8 0 0 1 13-3M20 16a8 8 0 0 1-13 3M17 2v3h-3M7 22v-3h3"/><text x="12" y="15.5" font-size="9" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">€$</text></g></svg></button></div>
+      <div class="seg" id="seg" style="--s:0"><i></i><button class="on">Expense</button><button>Income</button><button>Transfer</button></div>
+    </div>
+    <div class="abody">
+      <div class="pn on cg" id="pe"></div>
+      <div class="pn cg" id="pi"></div>
+      <div class="pn pt" id="pt">
+        <button class="tc"><span class="sq"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Select</button>
+        <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        <button class="tc"><span class="sq"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Select</button>
+      </div>
+    </div>
+    <button class="ai" id="ai"><b>K<svg viewBox="0 0 24 24"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg></b><span>Registro rápido</span><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+    <div class="kp" id="kp">
+      <div class="kt"><button class="acct" id="acb" aria-label="Account"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="1.5"/><path d="M6 16c.5-1.5 4.5-1.5 5 0M14 10h4M14 14h4"/></svg><span id="draft-account"></span></button><output id="amt">0</output></div>
+      <label class="note"><span>Note :</span><input id="nt" placeholder="Enter a note..." autocomplete="off"><button type="button" id="cam" aria-label="Photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></label>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div class="accb" id="accb"></div>
+    <div class="acc" id="acc">
+      <header><button class="ib" id="xa" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3>Accounts</h3><button class="ib" id="pa" aria-label="New account"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></header>
+      <div class="nor"><svg viewBox="0 0 24 24"><path d="M7 3h11a2 2 0 0 1 2 2v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h3V5a2 2 0 0 1 1-2zM10 8h6M10 12h6"/></svg>No records<a id="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 17h.01"/></svg>How to use accounts</a></div>
+    </div>
+  </div>
+
+  <!-- ===== Calendario (se abre desde el icono de calendario) ===== -->
+  <section class="kal" id="cl" inert aria-label="Calendar">
+    <header class="clh">
+      <div class="bar">
+        <button class="ib" id="clb" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <h1>Calendar</h1>
+        <div><button class="clt" id="clto">Today</button></div>
+      </div>
+      <div class="cls">
+        <div class="st"><span>Expenses</span><b id="cse">0.00</b></div>
+        <div class="st"><span>Income</span><b id="csi">0.00</b></div>
+        <div class="st"><span>Balance</span><b id="csb">0.00</b></div>
+      </div>
+    </header>
+    <div class="clnav">
+      <button class="ib" id="clp" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button class="clm" id="clm" aria-label="Choose month"><span id="clml">Apr 2026</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="ib" id="clx" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="cldw" id="cldw" aria-hidden="true"></div>
+    <div class="clw" id="clw"></div>
+    <div class="cdt">
+      <button type="button" class="cl-search" id="search-movements">Search transactions</button>
+      <div class="cdh" id="cdh"></div>
+      <div class="cdl in" id="cdl" aria-live="polite"></div>
+    </div>
+    <button class="clf" id="clf" aria-label="Add transaction"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </section>
+
+  <!-- Pantalla Añadir categoría (tile +) -->
+  <div class="nc" id="nc" inert>
+    <div class="sh"><div class="ar"><button id="nx">Cancel</button><h2>Add category</h2><button class="ib" id="nok" aria-label="Save"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button></div></div>
+    <div class="nbody" id="nbody">
+      <div class="rd" id="n-rd"><button data-t="0"><i></i>Expense</button><button data-t="1"><i></i>Income</button></div>
+      <div class="nr"><span class="npv"><svg id="n-pv" viewBox="0 0 24 24"></svg></span><input id="n-nm" placeholder="Enter category name..." autocomplete="off" maxlength="24"></div>
+      <div id="n-pal"></div>
+      <div id="n-ics"></div>
+    </div>
+  </div>
+
+  <!-- Pantalla Icon (Profile) -->
+  <div class="sub" id="sub" inert>
+    <div class="sh"><div class="bar"><button class="ib" id="sx" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Icon</h1></div></div>
+    <div class="sbody">
+      <h3>Icon Style</h3>
+      <div class="so" id="s-ic"></div>
+      <h3>Add page icon styles</h3>
+      <div class="so" id="s-add">
+        <button data-v="mono"><span class="mini"><i style="background:#3a3a3a"></i><i style="background:#3a3a3a"></i><i style="background:#3a3a3a"></i></span><span>Monochrome icons</span><svg class="ck" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>
+        <button data-v="color"><span class="mini"><i style="background:#e6b53a"></i><i style="background:#2fd39b"></i><i style="background:#ff7fa8"></i></span><span>Colorful icons</span><svg class="ck" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pantallas Apodo e Idioma (Profile) -->
+  <div class="sub" id="sub-name" inert>
+    <div class="sh"><div class="bar"><button class="ib" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Nickname</h1></div></div>
+    <div class="sbody">
+      <h3>Name or nickname</h3>
+      <div class="nmf"><input id="nm-in" maxlength="24" autocomplete="off" placeholder="Enter a nickname..." aria-label="Nickname"></div>
+      <button class="nmb" id="nm-ok">Save</button>
+    </div>
+  </div>
+  <div class="sub" id="sub-cur" inert>
+    <div class="sh"><div class="bar"><button class="ib" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Currency</h1></div></div>
+    <div class="sbody"><div class="so" id="s-cur"></div></div>
+  </div>
+  <div class="sub" id="sub-lang" inert>
+    <div class="sh"><div class="bar"><button class="ib" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1>Language</h1></div></div>
+    <div class="sbody"><div class="so" id="s-lang"></div></div>
+  </div>
+
+  <!-- ===== Asistente (se abre desde el icono de IA del header de Home) ===== -->
+  <section class="ax" id="ax" role="dialog" aria-label="Asistente" inert>
+    <header class="ax-h">
+      <div class="ax-r">
+        <button class="ib" id="ax-back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <h2>Asistente</h2>
+        <button class="ib" id="ax-clear" aria-label="Clear chat"><svg viewBox="0 0 24 24"><path d="M3 7h10M5 7v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V7M7 7V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2M16 9h5M16 13h5M16 17h5"/></svg></button>
+      </div>
+      <label class="ax-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="ax-search" type="search" placeholder="Search" autocomplete="off" aria-label="Search"></label>
+    </header>
+    <div class="ax-m">
+      <div class="ax-hero">
+        <div class="ax-logo"><svg viewBox="398 307 565 193" role="img" aria-label="Kairus"><g class="wordmark-letter"><path d="M418.5 327.5V477.5"/><path d="M481 400L428 424L485 477"/><path d="M597 437a40.5 40.5 0 1 0-81 0a40.5 40.5 0 1 0 81 0"/><path d="M597 396.5V477.5"/><path d="M644.5 396.5V477.5"/><path d="M704 477.5V420C704 405 712 397 730 397C752 397 765 408 765 430V445C765 465 780 477 805 477C832 477 848 465 848 445V397"/><path d="M937 412C928 400 910 396 895 396C875 396 868 410 880 420C890 428 915 428 928 436C945 446 940 477 905 477C890 477 882 470 880 460"/></g><circle class="wordmark-dot" cx="644" cy="341" r="21"/></svg></div>
+        <p>Consulta tus movimientos y tu presupuesto. Las respuestas se calculan en este dispositivo.</p>
+      </div>
+      <div class="ax-g">
+        <h3>Try asking</h3>
+        <ul>
+          <li style="--i:0"><button class="ax-sg" data-q="How much did I spend this month?"><span class="ax-chip"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16v-3M12 16V9M16 16v-5"/></svg></span><span class="ax-q">How much did I spend this month?</span><svg viewBox="0 0 24 24"><path d="M17 17 7 7M7 15V7h8"/></svg></button></li>
+          <li style="--i:1"><button class="ax-sg" data-q="What percentage of my spending is dining?"><span class="ax-chip"><svg viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.2 1.4-3.5 4-3.5 7.5V14H17"/></svg></span><span class="ax-q">What percentage of my spending is dining?</span><svg viewBox="0 0 24 24"><path d="M17 17 7 7M7 15V7h8"/></svg></button></li>
+          <li style="--i:2"><button class="ax-sg" data-q="How much budget is left?"><span class="ax-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 14.5h2"/></svg></span><span class="ax-q">How much budget is left?</span><svg viewBox="0 0 24 24"><path d="M17 17 7 7M7 15V7h8"/></svg></button></li>
+          <li style="--i:3"><button class="ax-sg" data-q="How do I set a budget?"><span class="ax-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2M12 17h.01"/></svg></span><span class="ax-q">How do I set a budget?</span><svg viewBox="0 0 24 24"><path d="M17 17 7 7M7 15V7h8"/></svg></button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ax-c">
+      <div class="ax-box" id="ax-box">
+        <button class="ib" id="ax-mic" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <textarea id="ax-prompt" rows="2" placeholder="Ask about your finances or how to use the app…" aria-label="Message"></textarea>
+        <button class="ax-send" id="ax-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selector de mes -->
+  <div class="bd" id="bd"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="yr">
+      <button class="ib" id="yp" aria-label="Previous year"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <b id="yl">2026</b>
+      <button class="ib" id="yn" aria-label="Next year"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="months" id="months"></div>
+  </div>
+  <section class="sub" id="local-sheet" role="dialog" aria-labelledby="local-title" inert>
+    <div class="sh"><div class="bar"><button class="ib" id="local-back" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1 id="local-title"></h1></div></div>
+    <div class="sbody" id="local-body"></div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+
+<script type="module" src="./src/original.js"></script>
+</body>
+</html>
